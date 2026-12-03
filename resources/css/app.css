@@ -41,6 +41,7 @@
 
     --color-destructive: var(--destructive);
     --color-destructive-foreground: var(--destructive-foreground);
+    
 
     --color-border: var(--border);
     --color-input: var(--input);
@@ -75,8 +76,12 @@
     --sidebar-foreground: #475569;
     --sidebar-foreground-hover: #0f172a;
     --sidebar-muted: #94a3b8;
+    
+    --accent-foreground: oklch(25.21% 0.04571 219.359);
+    --destructive: oklch(0.396 0.141 25.723);
+    --destructive-foreground: oklch(0.637 0.237 25.331);
 
-    --ring: #0f766e;
+    --ring: #0a968a;
     --border: oklch(0.922 0 0);
     --input: oklch(0.922 0 0);
     --ring: oklch(0.87 0 0);

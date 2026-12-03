@@ -143,15 +143,6 @@ export default function Login({ status, canResetPassword }: Props) {
                                             />
                                             Recordar mi correo
                                         </label>
-                                        {canResetPassword && (
-                                            <TextLink
-                                                href={request()}
-                                                tabIndex={5}
-                                                className="text-xs font-semibold text-teal-700 no-underline"
-                                            >
-                                                ¿Olvidaste tu contraseña?
-                                            </TextLink>
-                                        )}
                                     </div>
 
                                     <button
