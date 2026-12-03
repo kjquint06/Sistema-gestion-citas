@@ -27,6 +27,7 @@ import { index as agenda } from '@/routes/agenda';
 import { index as consultas } from '@/routes/consultas';
 import { index as disponibilidad } from '@/routes/disponibilidad';
 import { index as expedientes } from '@/routes/expedientes';
+import { index as misHorarios } from '@/routes/medico/horarios';
 import { index as medicos } from '@/routes/medicos';
 import { index as misPacientes } from '@/routes/mis-pacientes';
 import { index as especialidades } from '@/routes/especialidades';
@@ -75,7 +76,7 @@ const todosLosItems: ItemConRoles[] = [
     },
     {
         title: 'Mis horarios',
-        href: disponibilidad(),
+        href: misHorarios(),
         icon: Clock,
         roles: [ROL.medico],
     },
