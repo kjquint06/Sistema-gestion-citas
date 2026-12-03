@@ -84,11 +84,20 @@ test('recepción puede reprogramar una cita', function () {
     expect($cita->fresh()->inicia_en->format('H:i'))->toBe('11:00');
 });
 
-test('recepción no puede crear, cancelar ni eliminar citas', function () {
+test('recepción puede crear citas', function () {
+    $this->actingAs($this->recepcionista)
+        ->get(route('citas.create'))
+        ->assertOk();
+
+    // Con datos vacíos no es 403: pasa el middleware y falla la validación.
+    $this->actingAs($this->recepcionista)
+        ->post(route('citas.store'), [])
+        ->assertSessionHasErrors();
+});
+
+test('recepción no puede cancelar ni eliminar citas', function () {
     $cita = agendaCita($this->medico, $this->paciente, $this->lunes->copy()->setTime(9, 0));
 
-    $this->actingAs($this->recepcionista)->get(route('citas.create'))->assertForbidden();
-    $this->actingAs($this->recepcionista)->post(route('citas.store'), [])->assertForbidden();
     $this->actingAs($this->recepcionista)->patch(route('citas.cancelar', $cita))->assertForbidden();
     $this->actingAs($this->recepcionista)->delete(route('citas.destroy', $cita))->assertForbidden();
 

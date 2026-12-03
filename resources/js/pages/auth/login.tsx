@@ -4,7 +4,6 @@ import InputError from '@/components/input-error';
 import TextLink from '@/components/text-link';
 import { Spinner } from '@/components/ui/spinner';
 import { store } from '@/routes/login';
-import { request } from '@/routes/password';
 
 type Props = {
     status?: string;
@@ -17,7 +16,7 @@ const estadisticas = [
     { valor: '4', etiqueta: 'Perfiles de acceso' },
 ];
 
-export default function Login({ status, canResetPassword }: Props) {
+export default function Login({ status }: Props) {
     return (
         <>
             <Head title="Iniciar sesión" />
@@ -143,15 +142,6 @@ export default function Login({ status, canResetPassword }: Props) {
                                             />
                                             Recordar mi correo
                                         </label>
-                                        {canResetPassword && (
-                                            <TextLink
-                                                href={request()}
-                                                tabIndex={5}
-                                                className="text-xs font-semibold text-teal-700 no-underline"
-                                            >
-                                                ¿Olvidaste tu contraseña?
-                                            </TextLink>
-                                        )}
                                     </div>
 
                                     <button

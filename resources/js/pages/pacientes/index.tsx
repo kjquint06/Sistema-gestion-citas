@@ -149,7 +149,7 @@ export default function PacientesIndex({
                                                 <td className="p-4">
                                                     <div className="flex justify-end gap-2">
                                                         <Button
-                                                            variant="ghost"
+                                                            variant="outline"
                                                             size="sm"
                                                             asChild
                                                         >
@@ -165,7 +165,7 @@ export default function PacientesIndex({
                                                             </Link>
                                                         </Button>
                                                         <Button
-                                                            variant="secondary"
+                                                            variant="edit"
                                                             size="sm"
                                                             asChild
                                                         >
