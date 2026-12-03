@@ -93,10 +93,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
     // Citas en la agenda: recepción y administrador
     Route::middleware('rol:'.User::ROL_RECEPCIONISTA.','.User::ROL_ADMIN)->group(function () {
+        Route::get('citas/disponibilidad', [CitaController::class, 'disponibilidadPaciente'])
+    ->name('citas.disponibilidad');
+        Route::get('citas/create', [CitaController::class, 'create'])->name('citas.create');
+        Route::post('citas', [CitaController::class, 'store'])->name('citas.store');
         Route::get('citas/{cita}/edit', [CitaController::class, 'edit'])->name('citas.edit');
         Route::put('citas/{cita}', [CitaController::class, 'update'])->name('citas.update');
         Route::patch('citas/{cita}/confirmar', [CitaController::class, 'confirmar'])->name('citas.confirmar');
         Route::patch('citas/{cita}/llegada', [CitaController::class, 'registrarLlegada'])->name('citas.llegada');
+        
     });
     // Médicos, especialidades, horarios y citas: solo administrador
     Route::middleware('rol:'.User::ROL_ADMIN)->group(function () {
@@ -113,7 +118,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // El listado de citas es la agenda (agenda.index)
         Route::resource('citas', CitaController::class)
             ->parameters(['citas' => 'cita'])
-            ->except(['index', 'show', 'edit', 'update']);
+            ->except(['index', 'show', 'edit', 'update', 'create', 'store']);
         Route::patch('citas/{cita}/cancelar', [CitaController::class, 'cancelar'])->name('citas.cancelar');
     });
 

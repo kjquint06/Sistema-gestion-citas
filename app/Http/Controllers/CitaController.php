@@ -23,12 +23,20 @@ class CitaController extends Controller
     public function create(Request $request): Response
     {
         return Inertia::render('citas/create', [
+            'especialidades' => Especialidad::query()
+                ->select('id', 'nombre')
+                ->withCount('medicos')
+                ->orderBy('nombre')
+                ->get(),
             'pacientes' => $this->pacientes(),
             'medicos' => $this->medicos(),
             'valores' => [
                 'fecha' => (string) $request->query('fecha', now()->toDateString()),
                 'medico_id' => $request->integer('medico_id') ?: null,
                 'hora_inicio' => $request->query('hora'),
+            ],
+            'rutas' => [
+                'disponibilidad' => route('citas.disponibilidad'),
             ],
         ]);
     }
