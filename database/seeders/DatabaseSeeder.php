@@ -40,6 +40,7 @@ class DatabaseSeeder extends Seeder
             AntecedenteSeeder::class,
             HorarioCitaSeeder::class,
             ConsultaRecetaSeeder::class,
+            EspacioMedicoSeeder::class,
         ]);
     }
 }

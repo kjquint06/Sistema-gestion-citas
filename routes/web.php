@@ -7,7 +7,10 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EspecialidadController;
 use App\Http\Controllers\ExpedienteController;
 use App\Http\Controllers\HorarioController;
+use App\Http\Controllers\Medico\BloqueoController;
 use App\Http\Controllers\Medico\ExpedienteMedicoController;
+use App\Http\Controllers\Medico\HorarioMedicoController;
+use App\Http\Controllers\Medico\MisPacientesController;
 use App\Http\Controllers\MedicoController;
 use App\Http\Controllers\Paciente\MiExpedienteController;
 use App\Http\Controllers\PacienteController;
@@ -53,8 +56,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('consultas/{cita}', [ConsultaController::class, 'show'])->name('consultas.show');
         Route::patch('consultas/{cita}/iniciar', [ConsultaController::class, 'iniciar'])->name('consultas.iniciar');
         Route::post('consultas/{cita}', [ConsultaController::class, 'guardar'])->name('consultas.guardar');
-        Route::inertia('mis-pacientes', 'mis-pacientes/index')->name('mis-pacientes.index');
+        Route::get('mis-pacientes', [MisPacientesController::class, 'index'])->name('mis-pacientes.index');
         Route::get('medico/expedientes/{paciente}', [ExpedienteMedicoController::class, 'show'])->name('expediente-medico.show');
+
+        // Mis horarios: horario semanal, duración de la consulta y bloqueos de agenda.
+        // Llevan prefijo "medico." porque horarios.* ya lo usa el administrador.
+        Route::get('mis-horarios', [HorarioMedicoController::class, 'index'])->name('medico.horarios.index');
+        Route::put('mis-horarios', [HorarioMedicoController::class, 'update'])->name('medico.horarios.update');
+        Route::post('mis-horarios/bloqueos', [BloqueoController::class, 'store'])->name('medico.bloqueos.store');
+        Route::put('mis-horarios/bloqueos/{bloqueo}', [BloqueoController::class, 'update'])->name('medico.bloqueos.update');
+        Route::delete('mis-horarios/bloqueos/{bloqueo}', [BloqueoController::class, 'destroy'])->name('medico.bloqueos.destroy');
     });
 
     // Pacientes: personal de la clínica

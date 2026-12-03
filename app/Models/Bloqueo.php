@@ -2,9 +2,14 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property CarbonInterface $inicia_en
+ * @property CarbonInterface $termina_en
+ */
 class Bloqueo extends Model
 {
     protected $table = 'bloqueos';
